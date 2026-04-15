@@ -17,6 +17,7 @@ const DURATION = FPS * 60 * 35;
 function App() {
   const [selectedChar, setSelectedChar] = useState(characters[0]);
   const [selectedBg, setSelectedBg] = useState(BG_OPTIONS[0]);
+  const [speed, setSpeed] = useState(1);
 
   return (
     <div style={styles.container}>
@@ -37,6 +38,7 @@ function App() {
             inputProps={{
               character: selectedChar,
               bgColor: selectedBg.color,
+              speed,
             }}
             controls
             loop
@@ -82,6 +84,25 @@ function App() {
                   {bg.name}
                 </button>
               ))}
+            </div>
+          </section>
+
+          <section>
+            <h3 style={styles.sectionTitle}>
+              移动速度 <span style={{ color: "#6c63ff" }}>{speed.toFixed(1)}x</span>
+            </h3>
+            <div style={styles.sliderRow}>
+              <span style={styles.sliderLabel}>慢 0.5x</span>
+              <input
+                type="range"
+                min="0.5"
+                max="2.0"
+                step="0.1"
+                value={speed}
+                onChange={(e) => setSpeed(parseFloat(e.target.value))}
+                style={styles.slider}
+              />
+              <span style={styles.sliderLabel}>快 2.0x</span>
             </div>
           </section>
         </div>
@@ -175,6 +196,22 @@ const styles: Record<string, React.CSSProperties> = {
   colorBtnActive: {
     borderColor: "#6c63ff",
     boxShadow: "0 0 0 2px #6c63ff",
+  },
+  sliderRow: {
+    display: "flex",
+    alignItems: "center",
+    gap: 12,
+  },
+  slider: {
+    flex: 1,
+    height: 6,
+    accentColor: "#6c63ff",
+    cursor: "pointer",
+  },
+  sliderLabel: {
+    fontSize: 13,
+    color: "#666",
+    whiteSpace: "nowrap",
   },
 };
 
